@@ -1,0 +1,67 @@
+{
+  "name": "Haskell Development",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "haskell-dev",
+  "workspaceFolder": "/app",
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "haskell.haskell",
+        "jcanero.hoogle",
+        "eamodio.gitlens",
+        "fill-labs.dependi",
+        "github.vscode-pull-request-github",
+        "GitHub.copilot",
+        "github.copilot-chat",
+        "kaiwood.center-editor-window",
+        "timonwong.shellcheck",
+        "usernamehw.errorlens",
+        "wenfangdu.jump",
+        "yzhang.markdown-all-in-one"
+      ],
+      "settings": {
+        "haskell.manageHLS": "GHCup",
+        "haskell.checkProject": true,
+        "haskell.formattingProvider": "ormolu",
+        "[haskell]": {
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "haskell.haskell"
+        },
+        "errorLens.enabledDiagnosticLevels": [
+          "warning",
+          "error"
+        ],
+        "errorLens.excludePatterns": [],
+        "errorLens.onSave": false,
+        "errorLens.followCursorMovement": false,
+        "[shellscript]": {
+          "editor.defaultFormatter": "timonwong.shellcheck"
+        },
+        "shellformat.path": "shfmt",
+        "shellcheck.enable": true,
+        "shellcheck.run": "onSave",
+        "shellcheck.ignorePatterns": {
+          "SC1091": true
+        },
+        "centerEditorWindow.centerLine": true,
+        "centerEditorWindow.focusAfterOpen": true,
+        "[markdown]": {
+          "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+          "editor.formatOnSave": true
+        },
+        "markdown.extension.toc.levels": "2..6",
+        "markdown.extension.preview.autoShowPreviewToSide": false,
+        "gitlens.hovers.currentLine.enabled": true,
+        "gitlens.codeLens.enabled": false,
+        "editor.formatOnSave": true,
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true
+      }
+    }
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "ghc --version && cabal --version && hls --version"
+}

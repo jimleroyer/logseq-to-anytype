@@ -1,0 +1,23 @@
+services:
+  haskell-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GHC_VERSION: ${GHC_VERSION:-9.12.2}
+        CABAL_VERSION: ${CABAL_VERSION:-3.14}
+        HLS_VERSION: ${HLS_VERSION:-2.12.0.0}
+    env_file: .devcontainer.env
+    volumes:
+      - ..:/app
+      - ghcup-cache:/root/.ghcup
+      - cabal-cache:/root/.cabal
+    environment:
+      - GHCUP_INSTALL_BASE_PREFIX=/usr/local
+      - PATH=/usr/local/.ghcup/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    working_dir: /app
+    command: sleep infinity
+
+volumes:
+  ghcup-cache:
+  cabal-cache:
